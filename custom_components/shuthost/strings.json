@@ -1,0 +1,44 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Connect to a ShutHost coordinator. The client must exist in the coordinator's `[clients]` config.",
+        "data": {
+          "url": "Coordinator URL",
+          "client_id": "Client ID",
+          "shared_secret": "Shared secret",
+          "verify_ssl": "Verify TLS certificate (off for the add-on's self-signed cert)"
+        }
+      },
+      "hassio_confirm": {
+        "description": "Connect Home Assistant to the ShutHost coordinator add-on?"
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the coordinator.",
+      "invalid_auth": "Client ID or shared secret rejected (also check the clock is in sync, signatures expire after 30 s)."
+    },
+    "abort": {
+      "already_configured": "This coordinator is already configured."
+    }
+  },
+  "entity": {
+    "switch": {
+      "lease": {
+        "name": "Lease"
+      }
+    },
+    "sensor": {
+      "host_state": {
+        "name": "Power state",
+        "state": {
+          "online": "Online",
+          "offline": "Offline",
+          "waking": "Waking",
+          "shutting_down": "Shutting down"
+        }
+      }
+    }
+  }
+}

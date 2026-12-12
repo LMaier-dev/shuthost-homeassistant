@@ -1,0 +1,32 @@
+name: ShutHost Coordinator
+version: "0.1.0"
+slug: shuthost
+description: Wake hosts via Wake-on-LAN and shut them down via the ShutHost agent, lease based.
+url: https://github.com/9SMTM6/shuthost
+arch:
+  - amd64
+  - aarch64
+init: false
+# WoL magic packets are LAN broadcasts and agents announce themselves via UDP broadcast, neither crosses Docker NAT.
+host_network: true
+webui: "https://[HOST]:[PORT:8080]/"
+ports:
+  8080/tcp: 8080
+ports_description:
+  8080/tcp: Web UI and API
+discovery:
+  - shuthost
+options:
+  hosts: []
+  clients: []
+schema:
+  auth_token: password?
+  hosts:
+    - name: match(^[A-Za-z0-9._-]+$)
+      ip: str
+      mac: match(^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$|^disablewol$)
+      port: port?
+      shared_secret: password
+  clients:
+    - name: match(^[A-Za-z0-9._-]+$)
+      shared_secret: password
