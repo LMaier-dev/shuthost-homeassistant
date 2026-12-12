@@ -11,7 +11,7 @@ The add-on uses `host_network: true`. WoL magic packets go to `255.255.255.255:9
 
 ## Install
 
-1. Copy `shuthost/` to `/addons/shuthost` on the HA host (Samba/SSH add-on), then Add-on store → ⋮ → Check for updates, install **ShutHost Coordinator** from "Local add-ons". Once this lives in its own GitHub repo, add the repo URL under ⋮ → Repositories instead.
+1. Add-on store → ⋮ → Repositories → `https://github.com/LMaier-dev/shuthost-homeassistant`, install **ShutHost Coordinator**. (Private repo: the Supervisor cannot clone it; until it is public, copy `shuthost/` to `/addons/shuthost` and install it from "Local add-ons".)
 2. Copy `custom_components/shuthost` to `/config/custom_components/` (or add the repo to HACS as a custom integration), restart HA.
 3. Install the host agent on each PC (see upstream docs / the coordinator web UI), and put its entry into the add-on options:
 
