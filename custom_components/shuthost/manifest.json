@@ -1,12 +1,17 @@
 {
   "domain": "shuthost",
   "name": "ShutHost",
-  "codeowners": [],
+  "codeowners": [
+    "@LMaier-dev"
+  ],
   "config_flow": true,
-  "documentation": "https://github.com/9SMTM6/shuthost",
-  "after_dependencies": ["hassio"],
+  "documentation": "https://github.com/LMaier-dev/shuthost-homeassistant",
+  "after_dependencies": [
+    "hassio"
+  ],
   "integration_type": "hub",
   "iot_class": "local_polling",
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "issue_tracker": "https://github.com/LMaier-dev/shuthost-homeassistant/issues"
 }
